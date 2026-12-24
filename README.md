@@ -1,4 +1,4 @@
-# 오목의 길
+# 오목수련
 렌주룰 오목 연습 앱. https://mata0m.github.io/omok/
 
 - 엔진: Rapfi (https://github.com/dhbloo/rapfi, GPL-3.0)
