@@ -65,6 +65,11 @@ select.on{background:#3d6b3d;border-color:#5a9a5a}
 @media(max-height:640px){#app{height:auto;min-height:100vh;overflow:visible}}
 html.tab #app{height:100vh;height:100dvh;min-height:0;overflow:hidden}
 html.tab #cv{margin:0 auto}
+html.tab #ops button,html.tab #ops select{min-height:44px;font-size:15px}
+html.tab #st,html.tab #gh{font-size:16px}
+html.tab #st .big{font-size:18px}
+html.tab #ctl .m button{font-size:18px}
+html.tab #ctl .s button{height:50px;min-height:50px;font-size:15px}
 </style></head>
 <body><div id="app">
 <div id="ops"></div>
@@ -327,7 +332,7 @@ function startEngine(){
 const cv=$('cv'),ctx=cv.getContext('2d');
 let S=0,M0=0,C=0;
 function size(){
-  fitTablet();const w=Math.min(cv.parentElement.clientWidth,544);const dpr=window.devicePixelRatio||1;
+  fitTablet();const w=Math.min(cv.parentElement.clientWidth,document.documentElement.classList.contains('tab')?1000:544);const dpr=window.devicePixelRatio||1;
   cv.style.width=w+'px';cv.style.height=w+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(w*dpr);
   S=w;M0=w/17.8;C=(w-2*M0)/14;ctx.setTransform(dpr,0,0,dpr,0,0);
 }
@@ -719,6 +724,7 @@ function fitTablet(){
   const bw=$('bw'),app=$('app'),cs=getComputedStyle(app),ms=getComputedStyle(bw);
   let used=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(ms.marginTop)+parseFloat(ms.marginBottom);
   for(const el of app.children)if(el!==bw){const m=getComputedStyle(el);used+=el.offsetHeight+parseFloat(m.marginTop)+parseFloat(m.marginBottom);}
+  app.style.maxWidth=Math.max(560,Math.min(window.innerWidth,Math.floor(window.innerHeight-used)+4))+'px';
   const full=app.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+12;
   const side=Math.floor(Math.max(240,Math.min(full,window.innerHeight-used)));
   bw.style.width=side+'px';bw.style.marginLeft=bw.style.marginRight=((full-side)/2-6)+'px';
