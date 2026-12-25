@@ -63,6 +63,8 @@ select.on{background:#3d6b3d;border-color:#5a9a5a}
 #help summary{font-size:14px;color:#ccc;padding:8px 0}
 #help p{margin:6px 0}
 @media(max-height:640px){#app{height:auto;min-height:100vh;overflow:visible}}
+html.tab #app{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+html.tab #cv{margin:0 auto}
 </style></head>
 <body><div id="app">
 <div id="ops"></div>
@@ -325,7 +327,7 @@ function startEngine(){
 const cv=$('cv'),ctx=cv.getContext('2d');
 let S=0,M0=0,C=0;
 function size(){
-  const w=Math.min(cv.parentElement.clientWidth,544);const dpr=window.devicePixelRatio||1;
+  fitTablet();const w=Math.min(cv.parentElement.clientWidth,544);const dpr=window.devicePixelRatio||1;
   cv.style.width=w+'px';cv.style.height=w+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(w*dpr);
   S=w;M0=w/17.8;C=(w-2*M0)/14;ctx.setTransform(dpr,0,0,dpr,0,0);
 }
@@ -710,6 +712,18 @@ $('gr').onclick=()=>{grade=!grade;showGr();saveSet();if(ghost)clearGhost();cands
 $('style').onchange=()=>{style=$('style').value;saveSet();};
 $('tl').onchange=saveSet;
 cv.addEventListener('pointerup',onTap);
+/* 태블릿: 판을 남는 높이에 맞춰 메뉴·설명·버튼이 한 화면에 들어오게 함 (휴대폰은 그대로) */
+function fitTablet(){
+  if(Math.min(screen.width,screen.height)<700)return;
+  document.documentElement.classList.add('tab');
+  const bw=$('bw'),app=$('app'),cs=getComputedStyle(app),ms=getComputedStyle(bw);
+  let used=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(ms.marginTop)+parseFloat(ms.marginBottom);
+  for(const el of app.children)if(el!==bw){const m=getComputedStyle(el);used+=el.offsetHeight+parseFloat(m.marginTop)+parseFloat(m.marginBottom);}
+  const full=app.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+12;
+  const side=Math.floor(Math.max(240,Math.min(full,window.innerHeight-used)));
+  bw.style.width=side+'px';bw.style.marginLeft=bw.style.marginRight=((full-side)/2-6)+'px';
+  window.scrollTo(0,0);
+}
 addEventListener('resize',draw);
 const LSK='omok.v3';
 function saveSet(){try{localStorage.setItem(LSK,JSON.stringify({side:side,op:op,style:style,grade:grade,tl:$('tl').value}));}catch(e){}}
